@@ -1,0 +1,192 @@
+#include <iostream>
+#include <iomanip>
+#include <cmath>
+#include <string>
+
+using namespace std;
+
+// Constants for conversion
+const double FEET_TO_METERS = 0.3048;  // 1 foot = 0.3048 meters
+
+// Function to display welcome ASCII art
+void displayWelcome() {
+    cout << "===============================================\n";
+    cout << "|      BMI CALCULATOR WITH CALORIE           |\n";
+    cout << "|             ANALYSIS                       |\n";
+    cout << "===============================================\n\n";
+}
+
+// Function to convert feet to meters
+double convertFeetToMeters(double feet) {
+    return feet * FEET_TO_METERS;
+}
+
+// Function to calculate BMI
+double calculateBMI(double weight, double height_meters) {
+    return weight / (height_meters * height_meters);
+}
+
+// Function to get valid number input
+double getValidNumber(const string& prompt, double min_value, double max_value) {
+    double value;
+    while (true) {
+        cout << prompt;
+        cin >> value;
+        
+        if (cin.fail() || value < min_value || value > max_value) {
+            cin.clear();
+            cin.ignore(10000, '\n');
+            cout << "Invalid input! Please enter a number between " 
+                 << min_value << " and " << max_value << ".\n";
+        } else {
+            cin.ignore(10000, '\n');
+            return value;
+        }
+    }
+}
+
+// Function to get height in feet
+double getHeightInFeet() {
+    cout << "\n--- HEIGHT INPUT ---\n";
+    cout << "input height this way <5.7> means 5 feet 7 inches\n";
+    
+    return getValidNumber("Enter your height in feet: ", 1.0, 8.0);
+}
+
+// Function to get weight in kg
+double getWeight() {
+    cout << "\n--- WEIGHT INPUT ---\n";
+    return getValidNumber("Enter your weight in kg: ", 10.0, 200.0);
+}
+
+// Function to display BMI category
+void displayBMICategory(double bmi) {
+    cout << "\n--- BMI CATEGORY & HEALTH RISKS ---\n";
+    cout << "Your BMI: " << fixed << setprecision(1) << bmi << endl;
+    
+    if (bmi < 16) {
+        cout << "Category: Severe Underweight 🚨\n";
+        cout << "Health Risk: High risk of malnutrition and weakened immunity\n";
+    }
+    else if (bmi < 18.5) {
+        cout << "Category: Underweight 💪\n";
+        cout << "Health Risk: May signal malnutrition or other health issues\n";
+    }
+    else if (bmi < 25) {
+        cout << "Category: Normal Weight ✅\n";
+        cout << "Health Risk: Generally associated with lower risk of chronic disease\n";
+    }
+    else if (bmi < 30) {
+        cout << "Category: Overweight ⚠\n";
+        cout << "Health Risk: Higher risk of cardiovascular problems and diabetes\n";
+    }
+    else {
+        cout << "Category: Obese 🚨\n";
+        cout << "Health Risk: Strongly linked to serious health conditions\n";
+    }
+}
+
+// Function to display practical recommendations
+void displayRecommendations(double bmi) {
+    cout << "\n--- PRACTICAL RECOMMENDATIONS ---\n";
+    
+    if (bmi < 18.5) {
+        cout << "🔹 NUTRITION TIPS:\n";
+        cout << "   • Increase calorie intake with healthy foods\n";
+        cout << "   • Eat more frequent, smaller meals\n";
+        cout << "   • Include protein-rich foods like eggs, lentils, paneer\n\n";
+        
+        cout << "🔹 EXERCISE ADVICE:\n";
+        cout << "   • Focus on strength training to build muscle\n";
+        cout << "   • Light cardio 3 times per week\n";
+        cout << "   • Include bodyweight exercises: squats, push-ups\n";
+    }
+    else if (bmi < 25) {
+        cout << "🔹 NUTRITION TIPS:\n";
+        cout << "   • Maintain balanced meals with all food groups\n";
+        cout << "   • Eat plenty of fruits and vegetables\n";
+        cout << "   • Stay hydrated with 2-3 liters of water daily\n\n";
+        
+        cout << "🔹 EXERCISE ADVICE:\n";
+        cout << "   • 30 minutes of exercise, 5 days a week\n";
+        cout << "   • Mix cardio and strength training\n";
+        cout << "   • Try walking, cycling, or home workouts\n";
+    }
+    else {
+        cout << "🔹 NUTRITION TIPS:\n";
+        cout << "   • Reduce portion sizes gradually\n";
+        cout << "   • Limit processed and fried foods\n";
+        cout << "   • Increase fiber intake with whole grains\n\n";
+        
+        cout << "🔹 EXERCISE ADVICE:\n";
+        cout << "   • Start with 20-30 minute walks daily\n";
+        cout << "   • Gradually increase intensity\n";
+        cout << "   • Include stretching and light strength training\n";
+    }
+    
+    // Common tips for everyone
+    cout << "\n🔹 LIFESTYLE TIPS FOR ALL:\n";
+    cout << "   • Sleep 7-8 hours every night\n";
+    cout << "   • Manage stress through meditation or hobbies\n";
+    cout << "   • Avoid smoking\n";
+    cout << "   • Eat home-cooked meals when possible\n";
+}
+
+// Function to display progress tracking tips
+void displayTrackingTips() {
+    cout << "\n--- PROGRESS TRACKING TIPS ---\n";
+    cout << "📊 How to Monitor Your Health:\n";
+    cout << "   • Weigh yourself weekly at same time\n";
+    cout << "   • Take body measurements monthly\n";
+    cout << "   • Note how your clothes fit\n";
+    cout << "   • Track your energy levels daily\n";
+    cout << "   • Keep a simple exercise diary\n\n";
+    
+    cout << "🎯 SUCCESS STRATEGIES:\n";
+    cout << "   • Set small, achievable goals\n";
+    cout << "   • Celebrate small victories\n";
+    cout << "   • Find an exercise buddy\n";
+    cout << "   • Prepare healthy snacks in advance\n";
+    cout << "   • Be patient - changes take time\n";
+}
+
+// Function to display calculation details
+void displayCalculationDetails(double weight, double height_feet, double height_meters, double bmi) {
+    cout << "\n--- CALCULATION DETAILS ---\n";
+    cout << "Weight: " << weight << " kg\n";
+    cout << "Height: " << height_feet << " feet\n";
+    cout << "Converted to: " << fixed << setprecision(2) << height_meters << " meters\n";
+    cout << "Formula: BMI = " << weight << " / (" << height_meters << " × " << height_meters << ")\n";
+    cout << "Calculation: " << weight << " / " << (height_meters * height_meters) << "\n";
+}
+
+// Main function
+int main() {
+    displayWelcome();
+    
+    // Get user inputs
+    double weight = getWeight();
+    double height_feet = getHeightInFeet();
+    
+    // Convert and calculate
+    double height_meters = convertFeetToMeters(height_feet);
+    double bmi = calculateBMI(weight, height_meters);
+    
+    // Display results
+    cout << "\n" << string(50, '=') << "\n";
+    cout << "           YOUR HEALTH ANALYSIS\n";
+    cout << string(50, '=') << "\n";
+    
+    displayCalculationDetails(weight, height_feet, height_meters, bmi);
+    displayBMICategory(bmi);
+    displayRecommendations(bmi);
+    displayTrackingTips();
+    
+    cout << "\n" << string(50, '=') << "\n";
+    cout << "🌟 Remember: Small consistent steps lead to big changes! 🌟\n";
+    cout << string(50, '=') << "\n";
+    
+   
+    
+    return 0;
+}
